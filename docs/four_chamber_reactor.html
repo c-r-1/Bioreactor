@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Four-chamber shear-flow bioreactor</title>
+<style>
+  :root { --ink:#1b2733; --muted:#5c6b7a; --line:#94a3b8; }
+  body { margin:0; background:#f3f5f7; color:var(--ink);
+         font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:28px 20px 56px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  p.sub { color:var(--muted); margin:0 0 20px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:12px;
+          padding:18px; box-shadow:0 1px 3px rgba(15,30,50,.06); }
+  .legend { display:flex; flex-wrap:wrap; gap:14px 26px; margin-top:18px;
+            color:var(--muted); font-size:13.5px; }
+  .legend b { color:var(--ink); }
+  .sw { display:inline-block; width:13px; height:13px; border-radius:3px;
+        vertical-align:-2px; margin-right:6px; }
+  .note { margin-top:16px; color:var(--muted); font-size:13px; }
+  code { background:#eef2f6; padding:1px 5px; border-radius:4px; font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Four-chamber shear-flow bioreactor</h1>
+  <p class="sub">Membraneless chambers separated by tunable shear boundaries.
+     A shared VFA "currency" is routed to whichever product is most valuable now.</p>
+
+  <div class="card">
+  <svg viewBox="0 0 1000 620" width="100%" role="img"
+       aria-label="Schematic of a four-chamber shear-flow bioreactor">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+              markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+      </marker>
+      <radialGradient id="core" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#fde9c8"/>
+        <stop offset="100%" stop-color="#f6cf94"/>
+      </radialGradient>
+    </defs>
+
+    <!-- intake -->
+    <rect x="60" y="40" width="250" height="58" rx="9" fill="#e8eef5" stroke="#c3d0de"/>
+    <text x="185" y="64" text-anchor="middle" font-weight="700">Brewery + coffee waste</text>
+    <text x="185" y="84" text-anchor="middle" fill="#5c6b7a" font-size="12.5">
+      spent grain · coffee grounds · yeast · spent milk</text>
+
+    <!-- intake sensor -->
+    <rect x="350" y="46" width="180" height="46" rx="9" fill="#e7f0ea" stroke="#bcd8c7"/>
+    <text x="440" y="66" text-anchor="middle" font-weight="700" font-size="13">Intake sensing</text>
+    <text x="440" y="82" text-anchor="middle" fill="#5c6b7a" font-size="11.5">
+      electrochemical fingerprint</text>
+    <line x1="310" y1="69" x2="350" y2="69" stroke="#475569" marker-end="url(#arrow)"/>
+    <line x1="440" y1="92" x2="440" y2="150" stroke="#475569" marker-end="url(#arrow)"/>
+
+    <!-- vessel -->
+    <circle cx="500" cy="370" r="210" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+
+    <!-- shear boundary lines (dashed) between quadrants -->
+    <g stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 6" opacity="0.8">
+      <line x1="500" y1="160" x2="500" y2="580"/>
+      <line x1="290" y1="370" x2="710" y2="370"/>
+    </g>
+
+    <!-- central acidogenesis core -->
+    <circle cx="500" cy="370" r="74" fill="url(#core)" stroke="#d8a24a" stroke-width="2"/>
+    <text x="500" y="360" text-anchor="middle" font-weight="700" font-size="13">C0 Acidogenesis</text>
+    <text x="500" y="378" text-anchor="middle" fill="#7a5b1c" font-size="11">hydrolysis →</text>
+    <text x="500" y="392" text-anchor="middle" fill="#7a5b1c" font-size="11">VFA currency</text>
+
+    <!-- quadrant chambers -->
+    <!-- C1 PHA  (top-left) -->
+    <g>
+      <text x="385" y="250" text-anchor="middle" font-weight="700" fill="#7c2d12">C1 · PHA</text>
+      <text x="385" y="268" text-anchor="middle" font-size="11.5" fill="#9a3412">Cupriavidus</text>
+      <text x="385" y="284" text-anchor="middle" font-size="11" fill="#5c6b7a">aerobic · N-limited</text>
+    </g>
+    <!-- C2 Biosurfactant (top-right) -->
+    <g>
+      <text x="618" y="250" text-anchor="middle" font-weight="700" fill="#155e75">C2 · Biosurfactant</text>
+      <text x="618" y="268" text-anchor="middle" font-size="11.5" fill="#0e7490">Pseudomonas</text>
+      <text x="618" y="284" text-anchor="middle" font-size="11" fill="#5c6b7a">micro-aerobic · foam harvest</text>
+    </g>
+    <!-- C3 Biomass (bottom-left) -->
+    <g>
+      <text x="385" y="470" text-anchor="middle" font-weight="700" fill="#3f6212">C3 · Biomass (SCP)</text>
+      <text x="385" y="488" text-anchor="middle" font-size="11.5" fill="#4d7c0f">Yeast consortium</text>
+      <text x="385" y="504" text-anchor="middle" font-size="11" fill="#5c6b7a">aerobic · balanced</text>
+    </g>
+    <!-- C4 Methanogenesis (bottom-right) -->
+    <g>
+      <text x="620" y="470" text-anchor="middle" font-weight="700" fill="#3730a3">C4 · Methanogenesis</text>
+      <text x="620" y="488" text-anchor="middle" font-size="11.5" fill="#4338ca">fallback → biogas</text>
+      <text x="620" y="504" text-anchor="middle" font-size="11" fill="#5c6b7a">anaerobic</text>
+    </g>
+
+    <!-- currency arrows from core to chambers -->
+    <g stroke="#b45309" stroke-width="2" marker-end="url(#arrow)">
+      <line x1="452" y1="322" x2="410" y2="285"/>
+      <line x1="548" y1="322" x2="592" y2="285"/>
+      <line x1="452" y1="418" x2="410" y2="452"/>
+      <line x1="548" y1="418" x2="592" y2="452"/>
+    </g>
+
+    <!-- sensor ports on vessel wall -->
+    <g fill="#16a34a">
+      <circle cx="500" cy="160" r="6"/><circle cx="710" cy="370" r="6"/>
+      <circle cx="500" cy="580" r="6"/><circle cx="290" cy="370" r="6"/>
+    </g>
+
+    <!-- extraction ports -->
+    <g font-size="11.5">
+      <rect x="300" y="150" width="120" height="30" rx="7" fill="#fff3e8" stroke="#f0c089"/>
+      <text x="360" y="170" text-anchor="middle" fill="#9a3412">PHA bleed</text>
+      <rect x="600" y="150" width="150" height="30" rx="7" fill="#e8f6f9" stroke="#9fd4e0"/>
+      <text x="675" y="170" text-anchor="middle" fill="#0e7490">foam fractionation</text>
+      <rect x="300" y="560" width="120" height="30" rx="7" fill="#eef7e3" stroke="#bfdf99"/>
+      <text x="360" y="580" text-anchor="middle" fill="#4d7c0f">SCP draw-off</text>
+      <rect x="585" y="560" width="160" height="30" rx="7" fill="#ececfb" stroke="#bfbff0"/>
+      <text x="665" y="580" text-anchor="middle" fill="#4338ca">biogas capture</text>
+    </g>
+
+    <!-- control panel -->
+    <g>
+      <rect x="800" y="250" width="180" height="240" rx="10" fill="#0f172a"/>
+      <text x="890" y="278" text-anchor="middle" fill="#e2e8f0" font-weight="700" font-size="13">
+        Controller</text>
+      <text x="890" y="298" text-anchor="middle" fill="#94a3b8" font-size="11">shear-boundary openings</text>
+      <g font-size="12" fill="#e2e8f0">
+        <text x="820" y="330">C1 PHA</text>
+        <rect x="820" y="338" width="140" height="9" rx="4" fill="#1e293b"/>
+        <rect x="820" y="338" width="140" height="9" rx="4" fill="#f59e0b"/>
+        <text x="820" y="368">C2 Surf.</text>
+        <rect x="820" y="376" width="140" height="9" rx="4" fill="#1e293b"/>
+        <rect x="820" y="376" width="103" height="9" rx="4" fill="#22d3ee"/>
+        <text x="820" y="406">C3 SCP</text>
+        <rect x="820" y="414" width="140" height="9" rx="4" fill="#1e293b"/>
+        <rect x="820" y="414" width="35" height="9" rx="4" fill="#84cc16"/>
+        <text x="820" y="444">C4 Gas</text>
+        <rect x="820" y="452" width="140" height="9" rx="4" fill="#1e293b"/>
+        <rect x="820" y="452" width="7" height="9" rx="4" fill="#818cf8"/>
+      </g>
+      <text x="890" y="478" text-anchor="middle" fill="#94a3b8" font-size="10.5">
+        live VFA fingerprint → value</text>
+    </g>
+    <line x1="710" y1="370" x2="800" y2="370" stroke="#475569"
+          stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  </svg>
+
+  <div class="legend">
+    <span><span class="sw" style="background:#f6cf94"></span><b>C0</b> acidogenesis — makes VFA currency</span>
+    <span><span class="sw" style="background:#1d4ed8"></span>shear boundary (dashed) — openness is the control knob</span>
+    <span><span class="sw" style="background:#16a34a"></span>inline sensor port (FSCV / DO / pH)</span>
+    <span><span class="sw" style="background:#b45309"></span>VFA currency flow</span>
+  </div>
+  </div>
+
+  <p class="note">
+    The controller scores each consumer chamber by the value it can extract from the
+    current VFA pool (price × yield × uptake), then opens each shear boundary in
+    proportion — routing currency to the most valuable product without any physical
+    reconfiguration. This is exactly what <code>routing.route_currency()</code>
+    computes from the knowledge graph in <code>demo.py</code>.
+  </p>
+</div>
+</body>
+</html>

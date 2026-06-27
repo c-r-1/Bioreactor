@@ -1,0 +1,8 @@
+# Core engine: in-process, embedded TuringDB graph database.
+# NOTE: wheels are published for Linux (x86_64/aarch64) and macOS (Apple Silicon)
+# only - there is NO Windows wheel. On Windows use WSL2. See README "Requirements".
+turingdb>=1.34.0
+
+# turingdb already pulls these in, but pinned here for clarity:
+pandas>=2.0
+numpy>=1.24
